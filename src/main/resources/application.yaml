@@ -1,8 +1,19 @@
+spring:
+  application:
+    name: knolx-demo-service
 management:
+  otlp:
+    tracing:
+      endpoint: http://localhost:4318/v1/traces
+  tracing:
+    sampling:
+      probability: 1.0
+    export:
+      enabled: true
   endpoints:
     web:
       exposure:
-        include: health, info, metrics, httptrace, prometheus
+        include: prometheus, health, info
   endpoint:
     prometheus:
       enabled: true
