@@ -1,11 +1,23 @@
+spring:
+  application:
+    name: hello-service
+
 management:
-  endpoints:
-    web:
-      exposure:
-        include: health, info, metrics, httptrace, prometheus
   endpoint:
     prometheus:
       enabled: true
-  metrics:
-    enable:
-      all: true
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  tracing:
+    sampling:
+      probability: 1.0
+  otlp:
+    tracing:
+      endpoint: http://localhost:4318/v1/traces
+    metrics:
+      export:
+        enabled: true
+        url: http://localhost:4318/v1/metrics
+        step: 10s
