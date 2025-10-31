@@ -1,8 +1,12 @@
 version: "3.8"
 services:
   prometheus:
+    container_name: prometheus
     image: prom/prometheus
-    ports:
-      - "9090:9090"
+    restart: always
+    command:
+      - --config.file=/etc/prometheus/prometheus.yaml
     volumes:
       - ./prometheus.yaml:/etc/prometheus/prometheus.yaml
+    ports:
+      - "9090:9090"
